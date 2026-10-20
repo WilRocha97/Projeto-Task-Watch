@@ -14,6 +14,7 @@
 //     { id, titulo, descricao, tipo, data_inicio: "YYYY-MM-DD HH:MM:SS",
 //       data_fim: "YYYY-MM-DD HH:MM:SS" (sempre igual a data_inicio, como no
 //       backend), repeticao: "nenhuma"|"diaria"|"semanal"|"mensal"|"anual",
+//       diretorio_script, nome_script, diretorio_final (strings, opcionais),
 //       concluido: 0|1|2 (espelha o último status gravado, igual ao backend) }
 //   EXECUCAO_KEY   -> array (equivalente à tabela `eventos_execucao`):
 //     { evento_id, data: "YYYY-MM-DD" }
@@ -135,6 +136,8 @@ export async function apiListarEventos(year, month, exportar = false) {
                 } : {
                     id: r.id, titulo: r.titulo, descricao: r.descricao, tipo: r.tipo,
                     repeticao: r.repeticao, data_inicio: _fmtDataHora(sdt), data_fim: _fmtDataHora(edt),
+                    diretorio_script: r.diretorio_script || '', nome_script: r.nome_script || '',
+                    diretorio_final: r.diretorio_final || '',
                     concluido: status
                 });
             }
@@ -185,6 +188,9 @@ export async function apiCriarEvento(body) {
         data_inicio: dataInicio,
         data_fim: dataInicio, // igual ao backend: data_fim sempre = data_inicio
         repeticao: body.repeticao || 'nenhuma',
+        diretorio_script: body.diretorio_script || '',
+        nome_script: body.nome_script || '',
+        diretorio_final: body.diretorio_final || '',
         concluido: body.concluido ?? 0
     };
     eventos.push(novo);
@@ -204,6 +210,9 @@ export async function apiAtualizarEvento(id, body) {
     ev.data_inicio = dataInicio;
     ev.data_fim = dataInicio;
     ev.repeticao = body.repeticao || 'nenhuma';
+    ev.diretorio_script = body.diretorio_script || '';
+    ev.nome_script = body.nome_script || '';
+    ev.diretorio_final = body.diretorio_final || '';
     ev.concluido = body.concluido ?? 0;
     _salvarEventos(eventos);
     return ev;
@@ -301,7 +310,9 @@ export async function apiDashboard() {
             if (_statusDeInstancia(ev.id, dataStr) !== 0) return; // já em execução ou concluído
             atrasados.push({
                 id: ev.id, titulo: ev.titulo, descricao: ev.descricao, tipo: ev.tipo,
-                repeticao: ev.repeticao, concluido: 0,
+                repeticao: ev.repeticao,
+                diretorio_script: ev.diretorio_script || '', nome_script: ev.nome_script || '',
+                diretorio_final: ev.diretorio_final || '', concluido: 0,
                 data_inicio: `${dataStr} 00:00:00`, data_fim: `${dataStr} 23:59:59`
             });
         });

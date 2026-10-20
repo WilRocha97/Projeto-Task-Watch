@@ -143,19 +143,24 @@
                 <button id="close-modal" class="cmb MenuBotao BotaoFechar" title="Fechar tela do evento">⨉</button>
             </div>
 
-            <div class="subTituloItemLateral" style="margin: 10px 10px 0;">Título</div>
-            <div class="cmb fundoInvertido barraPesquisa">
-                <input type="text" id="ev-titulo" class="cmb mInputName" placeholder="Título" title="Título">
-            </div>
-
-            <div class="subTituloItemLateral" style="margin: 10px 10px 0;">Data<br><h3>(Para adicionar uma rotina esporádica, abra o seletor a baixo e clique em 'Limpar')</h3></div>
-            <div class="cmb fundoInvertido barraPesquisa">
-                <input id="ev-data-inicio" class="cmb mInputName" type="datetime-local" title="Data início">
-            </div>
-            
             <div style="display: flex; gap: 10px;">
-                <div style="width: 50%;">
-                    <div title="Tipo da rotina" class="subTituloItemLateral" style="margin: 10px 10px 0;">Tipo</div>
+                <div style="width: 25%;">
+                    <div class="tituloModal" style="margin: 10px 10px 0;">Título</div>
+                    <div class="cmb fundoInvertido barraPesquisa">
+                        <input type="text" id="ev-titulo" class="cmb mInputName" placeholder="Título" title="Título">
+                    </div>
+                </div>
+
+                <div style="width: 25%;">
+                    <div class="tituloModal" style="margin: 10px 10px 0;">Data</div>
+                    <div class="cmb fundoInvertido barraPesquisa">
+                        <input id="ev-data-inicio" class="cmb mInputName" type="datetime-local" title="Data início">
+                    </div>
+                    <div class="tituloModal" style="margin: 0 10px 10px;">(Para adicionar uma rotina esporádica, abra o seletor a baixo e clique em 'Limpar')</div>
+                </div>
+
+                <div style="width: 25%;">
+                    <div title="Tipo da rotina" class="tituloModal" style="margin: 10px 10px 0;">Tipo</div>
                     <div class="fundo drop" id="ev-tipo" title="Tipo da rotina">
                         <div class="menuDrop">
                             <span id="triggerLabel">Tipo da rotina</span>
@@ -179,8 +184,8 @@
                     </div>
                 </div>
 
-                <div style="width: 50%;">
-                    <div title="Quando a rotina deve se repitir" class="subTituloItemLateral" style="margin: 10px 10px 0;">Repetição</div>
+                <div style="width: 25%;">
+                    <div title="Quando a rotina deve se repitir" class="tituloModal" style="margin: 10px 10px 0;">Repetição</div>
                     <div class="fundo drop" id="ev-repeticao" title="Quando a rotina deve se repitir">
                         <div class="menuDrop">
                             <span id="triggerLabel">Quando a rotina deve se repitir</span>
@@ -205,6 +210,28 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="width: 50%;">
+                    <div class="tituloModal" style="margin: 10px 10px 0;">Diretório do script</div>
+                    <div class="cmb fundoInvertido barraPesquisa">
+                        <input type="text" id="ev-diretorio-script" class="cmb mInputName" placeholder="Diretório do script (opcional)" title="Diretório do script">
+                    </div>
+                </div>
+
+                <div style="width: 50%;">
+                    <div class="tituloModal" style="margin: 10px 10px 0;">Nome do script</div>
+                    <div class="cmb fundoInvertido barraPesquisa">
+                        <input type="text" id="ev-nome-script" class="cmb mInputName" placeholder="Nome do script (opcional)" title="Nome do script em Python (o .py é adicionado automaticamente)">
+                    </div>
+                    <div class="tituloModal" style="margin: 0 10px 10px;">(Esse campo só deve ser preenchido se a rotina está pronta para ser executada remotamente pelo Avatar)</div>
+                </div>
+            </div>
+
+            <div class="tituloModal" style="margin: 10px 10px 0;">Diretório final padrão</div>
+            <div class="cmb fundoInvertido barraPesquisa">
+                <input type="text" id="ev-diretorio-final" class="cmb mInputName" placeholder="Diretório final padrão (opcional)" title="Diretório final padrão">
             </div>
 
             <div class="subTituloItemLateral" style="margin: 10px 10px 0;">Descrição</div>

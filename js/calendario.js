@@ -52,6 +52,16 @@ function ymdLocal(d) {
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+// Garante que o nome do script sempre termine com ".py".
+// Vazio continua vazio (campo opcional). Se já vier com .py (qualquer caixa), só padroniza pra minúsculo.
+function normalizarNomeScript(valor) {
+    let nome = String(valor || "").trim();
+    if (!nome) return "";
+    nome = nome.replace(/\.py$/i, "").trim();
+    if (!nome) return "";
+    return nome + ".py";
+}
+
 let currentDate = inicioDoMes(agora()); // mês mostrado (sempre no dia 1)
 let editingEvent = null;
 
@@ -153,6 +163,9 @@ function abreModalEvento(dtStart) {
         document.getElementById("ev-tipo").value = "";
         document.getElementById("ev-data-inicio").value = formatDateLocal(dtStart);
         document.getElementById("ev-repeticao").value = "nenhuma";
+        document.getElementById("ev-diretorio-script").value = "";
+        document.getElementById("ev-nome-script").value = "";
+        document.getElementById("ev-diretorio-final").value = "";
         document.getElementById("delete-event").style.display = "none";
         document.getElementById("modalCalendar").classList.remove("hidden");
 }
@@ -258,6 +271,9 @@ document.getElementById("btn-new-event").onclick = () => {
     document.getElementById("ev-tipo").value = "";
     document.getElementById("ev-data-inicio").value = formatDateLocal(agora());
     document.getElementById("ev-repeticao").value = "nenhuma";
+    document.getElementById("ev-diretorio-script").value = "";
+    document.getElementById("ev-nome-script").value = "";
+    document.getElementById("ev-diretorio-final").value = "";
     document.getElementById("delete-event").style.display = "none";
     document.getElementById("modalCalendar").classList.remove("hidden");
 };
@@ -271,6 +287,9 @@ document.getElementById("save-event").onclick = async () => {
         tipo: document.getElementById("ev-tipo").value,
         data_inicio: document.getElementById("ev-data-inicio").value.replace("T"," "),
         repeticao: document.getElementById("ev-repeticao").value,
+        diretorio_script: document.getElementById("ev-diretorio-script").value.trim(),
+        nome_script: normalizarNomeScript(document.getElementById("ev-nome-script").value),
+        diretorio_final: document.getElementById("ev-diretorio-final").value.trim(),
         concluido: 0
     };
     if (!body.titulo) { 
@@ -362,6 +381,9 @@ function openEditModal(ev){
     document.getElementById("ev-data-inicio").value = formatDateLocal(ev.data_inicio);
     document.getElementById("ev-repeticao").value = ev.repeticao || "nenhuma";
     document.getElementById("ev-repeticao").querySelector("#triggerLabel").textContent = ev.repeticao.charAt(0).toUpperCase() + ev.repeticao.slice(1) || "";
+    document.getElementById("ev-diretorio-script").value = ev.diretorio_script || "";
+    document.getElementById("ev-nome-script").value = ev.nome_script || "";
+    document.getElementById("ev-diretorio-final").value = ev.diretorio_final || "";
     document.getElementById("delete-event").style.display = "inline-block";
     document.getElementById("modalCalendar").classList.remove("hidden");
 }
