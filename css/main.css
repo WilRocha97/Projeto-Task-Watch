@@ -10,8 +10,8 @@
     --transicao-link: 0.3s;
     --transicao-link-2: 0.6s;
     --ease: cubic-bezier(0.47, 0.35, 0.09, 1.13);
-    --blur: 35px;
-    --blur-fundo: 10px;
+    --blur: 100px;
+    --blur-fundo: 50px;
     --blur-card: 3px;
     --borda-card: 1px;
     --sombra-vidro-card-clara: #cecccc0c;
